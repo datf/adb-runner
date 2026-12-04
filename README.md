@@ -138,7 +138,7 @@ This repository uses automated dependency management powered by [Renovate](https
 The `Dockerfile` pins both the Alpine base image and `android-tools-adb` package version:
 
 ```dockerfile
-# renovate: datasource=repology depName=alpine_3_24/android-tools-adb versioning=loose
+# renovate: datasource=repology depName=alpine_3_25/android-tools-adb versioning=loose
 ENV ADB_APK_VERSION="35.0.2-r21"
 ```
 
