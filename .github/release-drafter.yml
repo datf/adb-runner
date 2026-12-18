@@ -1,0 +1,68 @@
+---
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+pr-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ([#$PR_NUMBER]($CHANGE_URL))"
+change-template: "- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)"
+sort-direction: ascending
+
+categories:
+  - title: "🚨 Breaking changes"
+    semver-increment: major
+    when:
+      labels:
+        - "breaking-change"
+  - title: "✨ New features"
+    semver-increment: minor
+    when:
+      labels:
+        - "new-feature"
+  - title: "🐛 Bug fixes"
+    semver-increment: patch
+    when:
+      labels:
+        - "bugfix"
+  - title: "🚀 Enhancements"
+    semver-increment: patch
+    when:
+      labels:
+        - "enhancement"
+        - "refactor"
+        - "performance"
+  - title: "🧰 Maintenance"
+    semver-increment: patch
+    when:
+      labels:
+        - "maintenance"
+        - "ci"
+  - title: "📚 Documentation"
+    semver-increment: patch
+    when:
+      labels:
+        - "documentation"
+  - title: "🌎 Translations"
+    semver-increment: patch
+    when:
+      labels:
+        - "translations"
+  - title: "⬆️ Dependency updates"
+    semver-increment: patch
+    when:
+      labels:
+        - "dependencies"
+  - type: "version-resolver"
+    semver-increment: major
+    when:
+      labels:
+        - "major"
+  - type: "version-resolver"
+    semver-increment: minor
+    when:
+      labels:
+        - "minor"
+  - type: "version-resolver"
+    semver-increment: patch
+
+template: |
+  ## What’s changed
+
+  $CHANGES
